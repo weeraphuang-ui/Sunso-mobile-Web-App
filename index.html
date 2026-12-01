@@ -465,6 +465,7 @@ input:invalid{outline:none!important;box-shadow:none!important;border-color:var(
     <input type="text" id="lg-user" placeholder="ชื่อผู้ใช้" autocomplete="username" autocapitalize="none" onkeydown="if(event.key==='Enter')document.getElementById('lg-pass').focus()">
     <input type="password" id="lg-pass" placeholder="รหัสผ่าน" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin_()">
     <div id="lg-url-wrap" style="display:none"><input type="text" id="lg-url" placeholder="Apps Script URL (https://script.google.com/macros/s/.../exec)" style="font-size:12px;font-family:monospace" autocapitalize="none"><div style="font-size:10px;color:var(--tx3);margin:-4px 0 8px;text-align:left">เครื่องนี้ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ — ใส่ URL ครั้งเดียว (ขอจาก Admin)</div></div>
+    <div id="lg-url-info" style="display:none;font-size:10px;color:var(--tx3);margin:-2px 0 6px;text-align:left"></div>
     <div id="lg-err" style="font-size:12px;color:var(--rd);min-height:18px;margin-bottom:8px"></div>
     <button class="btn bp" id="lg-btn" onclick="doLogin_()" style="width:100%;justify-content:center;padding:11px;font-size:15px">เข้าสู่ระบบ</button>
     <div style="font-size:11px;color:var(--tx3);margin-top:12px">พนักงานต้องเข้าสู่ระบบใหม่ทุกครบกำหนด · ลืมรหัสผ่านให้ติดต่อ Admin</div>
@@ -13680,7 +13681,7 @@ async function doLogin_(){
   const u=document.getElementById('lg-user').value.trim(), p=document.getElementById('lg-pass').value;
   const err=document.getElementById('lg-err'), btn=document.getElementById('lg-btn'); err.textContent='';
   if(!u||!p){ err.textContent='กรุณากรอกชื่อผู้ใช้และรหัสผ่าน'; return; }
-  if(isDemoApi_()){
+  if(isDemoApi_() || document.getElementById('lg-url-wrap').style.display==='block'){
     const url=(document.getElementById('lg-url').value||'').trim();
     if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)){ err.textContent='กรุณาใส่ Apps Script URL ให้ถูกต้อง'; return; }
     APPS_SCRIPT_URL=url; try{ localStorage.setItem('api_url',url); }catch(e){}
@@ -13726,7 +13727,15 @@ async function refreshMe_(){
     }
   }catch(e){ /* ออฟไลน์: ใช้ข้อมูลที่จำไว้ต่อไปได้จนกว่าโทเคนหมดอายุ */ }
 }
-function showUrlField_(){ const w=document.getElementById('lg-url-wrap'); if(w) w.style.display=isDemoApi_()?'block':'none'; }
+function showUrlField_(){
+  const w=document.getElementById('lg-url-wrap'); if(w) w.style.display=isDemoApi_()?'block':'none';
+  const inf=document.getElementById('lg-url-info');
+  if(inf&&!isDemoApi_()){
+    inf.style.display='block';
+    inf.innerHTML='เซิร์ฟเวอร์ของเครื่องนี้: …'+esc_(APPS_SCRIPT_URL.slice(-18))+' · <a href="#" id="lg-url-chg" style="color:var(--bl,#2563eb)">เปลี่ยน</a>';
+    document.getElementById('lg-url-chg').onclick=function(ev){ ev.preventDefault(); document.getElementById('lg-url').value=APPS_SCRIPT_URL; w.style.display='block'; inf.style.display='none'; };
+  }
+}
 function authBoot_(){
   SESSION=authLoad_(); applyAuthUi_(); showUrlField_();
   const lu=document.getElementById('lg-user'); if(lu&&!SESSION){ try{ lu.value=localStorage.getItem('last_login_user')||''; }catch(e){} }
