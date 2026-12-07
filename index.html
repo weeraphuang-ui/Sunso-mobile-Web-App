@@ -452,6 +452,49 @@ input:invalid{outline:none!important;box-shadow:none!important;border-color:var(
 #csf-pop .csf-l{max-height:210px;overflow:auto;border:1px solid var(--bd);border-radius:6px;margin:6px 0;padding:3px}
 #csf-pop label{display:flex;gap:6px;align-items:center;padding:2px 4px;cursor:pointer;font-weight:400;font-size:12px}
 #csf-pop button{font-family:inherit;font-size:11.5px;padding:4px 8px;border-radius:6px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);cursor:pointer}
+
+/* ===== โปรผ่อนมือถือ ===== */
+.pm-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.pm-bar input[type=text]{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--tx);font-family:inherit;font-size:14px}
+.pm-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pm-chip{padding:6px 13px;border-radius:999px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:12.5px;cursor:pointer;font-family:inherit}
+.pm-chip.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.pm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.pm-card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-direction:column}
+.pm-head{padding:14px 16px 10px;display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,var(--sf2),var(--sf))}
+.pm-img{width:64px;height:64px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--bd);flex-shrink:0}
+.pm-brand{font-size:11px;letter-spacing:.6px;color:var(--tx2);text-transform:uppercase;font-weight:600}
+.pm-model{font-size:17px;font-weight:700;color:var(--tx);line-height:1.25}
+.pm-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.pm-tag{font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd);color:var(--tx2);font-weight:600}
+.pm-tag.cap{background:#eaf1ff;border-color:#c9dbff;color:#1d4ed8}
+.pm-tag.new{background:#e8f8ee;border-color:#bfe9cd;color:#15803d}
+.pm-tag.used{background:#fff4e0;border-color:#f6d9a4;color:#b45309}
+.pm-price{padding:0 16px 8px;font-size:12.5px;color:var(--tx2)}
+.pm-price b{font-size:16px;color:var(--tx)}
+.pm-promo{margin:0 16px 8px;padding:7px 11px;border-radius:10px;background:linear-gradient(90deg,#fff1e0,#ffe4e6);border:1px solid #fbcfa0;color:#b4341b;font-size:13px;font-weight:600}
+.pm-tbl-wrap{padding:0 12px 6px;overflow-x:auto}
+.pm-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:260px}
+#pg-promo .pm-tbl thead th{background:#1f3a5f!important;color:#fff!important;position:static!important;box-shadow:none!important}
+.pm-tbl th{background:#1f3a5f;color:#fff;padding:7px 8px;font-weight:600;text-align:center;white-space:nowrap;font-size:12px}
+.pm-tbl th:first-child{border-radius:9px 0 0 0;text-align:left}.pm-tbl th:last-child{border-radius:0 9px 0 0}
+.pm-tbl td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pm-tbl td:first-child{text-align:left;font-weight:700;color:var(--tx);background:var(--sf2)}
+.pm-tbl td.m{font-weight:700;color:var(--ac)}
+.pm-tbl td.na{color:var(--tx3)}
+.pm-tbl tr:last-child td{border-bottom:none}
+.pm-unit{font-size:10.5px;color:var(--tx3);padding:0 16px 6px}
+.pm-terms{padding:8px 16px 12px;font-size:12px;color:var(--tx2);border-top:1px dashed var(--bd);margin-top:auto;line-height:1.5}
+.pm-staff{padding:7px 16px;font-size:11.5px;background:#f3f4f6;color:#4b5563;border-top:1px solid var(--bd)}
+.pm-until{color:#b4341b;font-weight:600}
+body.pm-show .pm-hide-show,body.pm-show .sidebar,body.pm-show .sidebar-toggle-mobile,body.pm-show #btn-theme,body.pm-show #user-chip{display:none!important}
+body.pm-show .bar{display:none!important}
+body.pm-show #pg-promo{padding:16px}
+body.pm-show .pm-model{font-size:21px}body.pm-show .pm-tbl{font-size:16px}body.pm-show .pm-tbl th{font-size:14px}
+body.pm-show .pm-grid{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.pm-exit{display:none;position:fixed;right:14px;bottom:16px;z-index:60;padding:10px 16px;border-radius:999px;background:#111827;color:#fff;border:none;font-family:inherit;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer}
+body.pm-show .pm-exit{display:block}
+@media(max-width:480px){.pm-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -530,6 +573,7 @@ input:invalid{outline:none!important;box-shadow:none!important;border-color:var(
       <button class="nb" onclick="tab('checkin',this)"><i class="ti ti-clock-check"></i><span class="nb-label">เช็คอิน</span></button>
       <button class="nb" onclick="tab('credentials',this)"><i class="ti ti-key"></i><span class="nb-label">ข้อมูลรหัสผ่านร้าน</span></button>
       <button class="nb" onclick="tab('service-price',this)"><i class="ti ti-receipt-2"></i><span class="nb-label">ค่าบริการงานบริการ</span></button>
+      <button class="nb" onclick="tab('promo',this)"><i class="ti ti-discount-2"></i><span class="nb-label">โปรผ่อนมือถือ</span></button>
       <button class="nb" onclick="tab('price-eval',this)"><i class="ti ti-calculator"></i><span class="nb-label">ประเมินราคารับซื้อ/จำนำ</span></button>
       <button class="nb" onclick="tab('repair-quote',this)"><i class="ti ti-tool"></i><span class="nb-label">ระบบประเมินงานซ่อม</span></button>
       <button class="nb" onclick="tab('learning',this)"><i class="ti ti-school"></i><span class="nb-label">การเรียนรู้</span></button>
@@ -2004,6 +2048,16 @@ input:invalid{outline:none!important;box-shadow:none!important;border-color:var(
         <div id="mp-change" style="font-size:24px;font-weight:800;color:var(--rd)">0</div>
       </div>
       <div id="mp-warn" style="font-size:12px;color:var(--rd);min-height:16px;margin-top:2px"></div>
+      <div id="mp-reason-wrap" style="display:none;margin-top:8px;padding:10px 12px;border:1px dashed #f0b36a;border-radius:10px;background:#fff8ec">
+        <div style="font-size:13px;font-weight:600;color:var(--tx);margin-bottom:6px">เหตุผลที่รับเงินไม่ครบ <span style="color:var(--rd)">*</span></div>
+        <input type="text" id="mp-reason" maxlength="120" oninput="mpCalc()" placeholder="เช่น ลูกค้าขอลดราคา / ส่วนลดลูกค้าประจำ / ปรับราคาเพราะซ่อมไม่ได้ทั้งหมด" style="width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font-size:14px;font-family:inherit">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">
+          <button type="button" class="btn bc" style="padding:4px 10px;font-size:11.5px" onclick="mpReason('ลูกค้าขอลดราคา')">ลูกค้าขอลดราคา</button>
+          <button type="button" class="btn bc" style="padding:4px 10px;font-size:11.5px" onclick="mpReason('ส่วนลดลูกค้าประจำ')">ส่วนลดลูกค้าประจำ</button>
+          <button type="button" class="btn bc" style="padding:4px 10px;font-size:11.5px" onclick="mpReason('ซ่อมไม่สมบูรณ์ ลดราคาให้')">ซ่อมไม่สมบูรณ์</button>
+        </div>
+        <div style="font-size:11px;color:var(--tx3);margin-top:6px;line-height:1.5">ระบบจะบันทึกยอดที่รับจริง และปรับราคางานซ่อมลดลงเท่ากับส่วนที่ไม่ได้รับ พร้อมเก็บเหตุผลไว้ในหมายเหตุใบซ่อม</div>
+      </div>
     </div>
     <div style="display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--bd)">
       <button class="btn bc" onclick="mpCancel()"><i class="ti ti-x"></i> ยกเลิก</button>
@@ -2353,6 +2407,21 @@ input:invalid{outline:none!important;box-shadow:none!important;border-color:var(
 </div>
 
 <!-- ===== หน้า: บัญชีผู้ใช้ + ประวัติการทำรายการ (Admin) ===== -->
+<div id="pg-promo" class="pg">
+  <div class="shead pm-hide-show" style="flex-wrap:wrap;gap:8px">
+    <span style="font-size:14px;font-weight:600;color:var(--tx)"><i class="ti ti-discount-2" style="color:var(--ac)"></i> โปรโมชั่นพิเศษผ่อนมือถือ <span id="pm-count" style="font-weight:400;color:var(--tx2);font-size:12px"></span></span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn bc" onclick="promoLoad_(true)"><i class="ti ti-refresh"></i> รีเฟรช</button>
+      <button class="btn bp" onclick="promoShowMode_(true)"><i class="ti ti-presentation"></i> โหมดโชว์ลูกค้า</button>
+    </div>
+  </div>
+  <div class="pm-bar pm-hide-show"><input type="text" id="pm-q" placeholder="ค้นหารุ่น เช่น A55, iPhone 15, 256GB..." oninput="promoRender_()"></div>
+  <div class="pm-chips pm-hide-show" id="pm-brands"></div>
+  <div class="pm-chips pm-hide-show" id="pm-conds"></div>
+  <div id="pm-body"><div style="text-align:center;color:var(--tx2);padding:30px">กำลังโหลด...</div></div>
+  <div class="pm-hide-show" id="pm-help" style="margin-top:14px;font-size:12px;color:var(--tx2);line-height:1.6"></div>
+  <button class="pm-exit" onclick="promoShowMode_(false)"><i class="ti ti-x"></i> ออกจากโหมดโชว์ลูกค้า</button>
+</div>
 <div id="pg-users" class="pg">
   <div class="shead" style="flex-wrap:wrap;gap:8px">
     <span style="font-size:14px;font-weight:600;color:var(--tx)"><i class="ti ti-users-group" style="color:var(--ac)"></i> บัญชีผู้ใช้ และประวัติการทำรายการ</span>
@@ -4228,6 +4297,7 @@ function tab(p, btn) {
   }
   closeMobileSidebar(); // ปิดเมนูมือถือทันทีที่เลือกหน้า
   if(p==='users'){ usersTab_('accounts'); loadUsers_(); }
+  if(p==='promo'){ promoLoad_(false); } else document.body.classList.remove('pm-show');
   try{ autoFillStaffSelects_(); }catch(e){}
   // เช็คอิน
   if(p === 'checkin') {
@@ -11523,7 +11593,8 @@ function _doPrint(page1Html, page2Html, size, meta) {
 let _mp = null;
 function moneyPopup(opts){
   return new Promise(resolve=>{
-    _mp = { resolve, dir:opts.dir||'in', total:Math.round((Number(opts.total)||0)*100)/100, method:'เงินสด' };
+    _mp = { resolve, dir:opts.dir||'in', total:Math.round((Number(opts.total)||0)*100)/100, method:'เงินสด', allowShort:!!opts.allowShort };
+    document.getElementById('mp-reason').value='';
     document.getElementById('mp-title').textContent = opts.title || (_mp.dir==='in'?'รับเงิน':'จ่ายเงิน');
     document.getElementById('mp-lines').innerHTML = (opts.lines||[]).map(l=>`<div>${l}</div>`).join('');
     document.getElementById('mp-total-lbl').textContent = _mp.dir==='in' ? 'ยอดที่ต้องรับ' : 'ยอดที่ต้องจ่ายให้ลูกค้า';
@@ -11555,6 +11626,7 @@ function mpSetMethod(m){
   mpCalc();
   setTimeout(()=>{ const f = mixed ? tin : (inn?inp:null); if(f){ f.focus(); f.select&&f.select(); } },30);
 }
+function mpReason(t){ const i=document.getElementById('mp-reason'); i.value=t; mpCalc(); i.focus(); }
 function mpQuick(v){ const i=document.getElementById('mp-received'); i.value=v; mpCalc(); i.focus(); }
 // คืน {ok,msg,cash,trans,received,change}
 function mpEval(){
@@ -11566,13 +11638,17 @@ function mpEval(){
     if(t>=tot) return {ok:false,msg:'ยอดโอนต้องน้อยกว่ายอดรวม — ถ้าโอนครบให้เลือก "โอนเงิน"'};
     const cashDue=Math.round((tot-t)*100)/100;
     if(!inn) return {ok:true,msg:'',cash:cashDue,trans:t,received:cashDue,change:0,cashDue};
+    if(inn && _mp.allowShort && hasC && c<cashDue){ const sh=Math.round((cashDue-c)*100)/100; return {ok:true,msg:'',cash:c,trans:t,received:c,change:0,cashDue,short:sh}; }
     if(!hasC||c<cashDue) return {ok:false,msg:'ต้องรับเงินสดอีก ฿'+Math.abs(Math.round(((hasC?c:0)-cashDue)*100)/100).toLocaleString()+' (ส่วนเงินสด ฿'+cashDue.toLocaleString()+')',cashDue};
     return {ok:true,msg:'',cash:cashDue,trans:t,received:c,change:Math.round((c-cashDue)*100)/100,cashDue};
   }
   if(!inn) return {ok:true,msg:'',cash:m==='เงินสด'?tot:0,trans:m==='เงินสด'?0:tot,received:tot,change:0};
   if(!hasC) return {ok:false,msg:'กรุณากรอกจำนวนเงินที่ลูกค้าจ่าย'};
   const diff=Math.round((c-tot)*100)/100;
-  if(diff<0) return {ok:false,msg:'ยังขาดอีก ฿'+Math.abs(diff).toLocaleString()};
+  if(diff<0){
+    if(_mp.allowShort){ const sh=Math.abs(diff); return m==='เงินสด' ? {ok:true,msg:'',cash:c,trans:0,received:c,change:0,short:sh} : {ok:true,msg:'',cash:0,trans:c,received:c,change:0,short:sh}; }
+    return {ok:false,msg:'ยังขาดอีก ฿'+Math.abs(diff).toLocaleString()};
+  }
   if(m==='เงินสด') return {ok:true,msg:'',cash:tot,trans:0,received:c,change:diff};
   return {ok:true,msg:diff>0?'ยอดโอนเกินยอดรวม ฿'+diff.toLocaleString()+' — ตรวจสอบก่อนยืนยัน':'',cash:0,trans:tot,received:c,change:0};
 }
@@ -11583,8 +11659,14 @@ function mpCalc(){
   document.getElementById('mp-change-lbl').textContent = _mp.method==='เงินสด+โอน' && r.cashDue!=null ? 'เงินทอน (ส่วนเงินสด ฿'+r.cashDue.toLocaleString()+')' : 'เงินทอน';
   chg.textContent = r.ok ? (r.change||0).toLocaleString() : '0';
   chg.style.color = r.ok && r.change>0 ? 'var(--gn)' : 'var(--rd)';
-  document.getElementById('mp-warn').textContent = r.msg||'';
-  btn.disabled=!r.ok; btn.style.opacity=r.ok?'1':'.5';
+  const rw=document.getElementById('mp-reason-wrap'), rs=((document.getElementById('mp-reason')||{}).value||'').trim();
+  const isShort = !!(r.ok && r.short>0);
+  if(rw) rw.style.display = isShort ? 'block' : 'none';
+  let msg=r.msg||'', ok=r.ok;
+  if(isShort){ if(rs.length<2){ ok=false; msg='รับไม่ครบ ฿'+r.short.toLocaleString()+' — กรอกเหตุผลเพื่อยืนยัน'; } else msg='รับจริง ฿'+(r.cash+r.trans).toLocaleString()+' · ส่วนที่ไม่ได้รับ ฿'+r.short.toLocaleString()+' (ลดราคางานซ่อมให้)'; }
+  document.getElementById('mp-warn').textContent = msg;
+  document.getElementById('mp-warn').style.color = (isShort&&ok) ? 'var(--tx2)' : 'var(--rd)';
+  btn.disabled=!ok; btn.style.opacity=ok?'1':'.5';
 }
 function mpKey(e){
   if(e.key==='Enter'){ e.preventDefault(); const b=document.getElementById('mp-confirm'); if(!b.disabled) mpConfirm(); }
@@ -11592,7 +11674,10 @@ function mpKey(e){
 }
 function mpConfirm(){
   if(!_mp) return; const r=mpEval(); if(!r.ok){ mpCalc(); return; }
+  const rs=((document.getElementById('mp-reason')||{}).value||'').trim();
+  if(r.short>0 && rs.length<2){ mpCalc(); document.getElementById('mp-reason').focus(); return; }
   const out={ method:_mp.method, total:_mp.total, cash:r.cash, trans:r.trans, received:r.received, change:r.change||0 };
+  if(r.short>0){ out.short=r.short; out.reason=rs; }
   const res=_mp.resolve; _mp=null;
   document.getElementById('money-modal').classList.remove('open'); res(out);
 }
@@ -12786,10 +12871,10 @@ function repairFeePrompt_(r, newStatus){
       const rem=Math.max(0,fee-dep);
       if(m==='now' && rem>0){
         ov.style.display='none';
-        const pay=await moneyPopup({ title:'รับค่าตรวจเช็ค — '+newStatus, dir:'in', total:rem, confirmText:'ยืนยันรับเงิน',
+        const pay=await moneyPopup({ title:'รับค่าตรวจเช็ค — '+newStatus, dir:'in', total:rem, confirmText:'ยืนยันรับเงิน', allowShort:true,
           lines:[`ใบซ่อม <b>${spEsc(r.jobId||'(ใหม่)')}</b> · ${spEsc((r.brand||'')+' '+(r.model||''))}`, `ค่าตรวจเช็ค ฿${fee.toLocaleString()} − มัดจำ ฿${dep.toLocaleString()}`] });
         if(!pay){ ov.style.display='flex'; return; }
-        done({ price:fee, finalCash:pay.cash, finalTrans:pay.trans }); return;
+        done(Object.assign({ price:fee, finalCash:pay.cash, finalTrans:pay.trans }, pay.short>0?{shortAmount:pay.short,shortReason:pay.reason}:{})); return;
       }
       done({ price:fee });
     };
@@ -12800,12 +12885,12 @@ async function repairDeliverPay(r, newStatus){
   const remain = Math.max(0, (Number(r.price)||0) - (Number(r.deposit)||0));
   if(remain<=0) return {};
   const pay = await moneyPopup({
-    title:'รับเงินส่วนที่เหลือ — '+newStatus, dir:'in', total:remain, confirmText:'ยืนยันรับเงิน',
+    title:'รับเงินส่วนที่เหลือ — '+newStatus, dir:'in', total:remain, confirmText:'ยืนยันรับเงิน', allowShort:true,
     lines:[`ใบซ่อม <b>${r.jobId||'(ใหม่)'}</b> · ${r.brand||''} ${r.model||''}`,
            `ราคาประเมิน ฿${(Number(r.price)||0).toLocaleString()} − มัดจำ ฿${(Number(r.deposit)||0).toLocaleString()}`],
   });
   if(!pay) return null;
-  return { finalCash:pay.cash, finalTrans:pay.trans };
+  return Object.assign({ finalCash:pay.cash, finalTrans:pay.trans }, pay.short>0?{shortAmount:pay.short,shortReason:pay.reason}:{});
 }
 
 async function saveRepair() {
@@ -14024,6 +14109,60 @@ async function tgTest(){
   box.textContent='กำลังส่ง...';
   try{ await api({action:'testTelegram',botToken:bt,chatId:cid}); box.innerHTML='<span style="color:var(--gn,green)">ส่งแล้ว — เช็คใน Telegram</span>'; }
   catch(e){ box.innerHTML='<span style="color:var(--rd)">'+esc_(e.message||e)+'</span>'; }
+}
+
+// ===== โปรผ่อนมือถือ =====
+let promoItems_=[], promoBrand_='', promoCond_='';
+async function promoLoad_(force){
+  const body=document.getElementById('pm-body');
+  if(!force && promoItems_.length){ promoRender_(); return; }
+  body.innerHTML='<div style="text-align:center;color:var(--tx2);padding:30px">กำลังโหลด...</div>';
+  try{
+    const r=await apiGet({action:'getPromos'});
+    if(r.result!=='success') throw new Error(r.message||'โหลดไม่สำเร็จ');
+    promoItems_=(r.data&&r.data.items)||[];
+    promoUpdated_=(r.data&&r.data.updated)||'';
+    promoRender_();
+  }catch(e){ body.innerHTML='<div style="text-align:center;color:var(--rd);padding:30px">'+esc_(e.message||e)+'</div>'; }
+}
+let promoUpdated_='';
+function promoFmt_(n){ return Number(n||0).toLocaleString('th-TH'); }
+function promoSetBrand_(b){ promoBrand_=(promoBrand_===b?'':b); promoRender_(); }
+function promoSetCond_(c){ promoCond_=(promoCond_===c?'':c); promoRender_(); }
+function promoShowMode_(on){
+  document.body.classList.toggle('pm-show',!!on);
+  if(on){ try{ document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); }catch(e){} }
+  else { try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} }
+  window.scrollTo(0,0);
+}
+function promoRender_(){
+  const show=document.body.classList.contains('pm-show');
+  const q=((document.getElementById('pm-q')||{}).value||'').trim().toLowerCase();
+  const brands=[...new Set(promoItems_.map(x=>x.brand).filter(Boolean))], conds=[...new Set(promoItems_.map(x=>x.cond).filter(Boolean))];
+  document.getElementById('pm-brands').innerHTML=brands.length>1?['ทุกยี่ห้อ'].concat(brands).map((b,i)=>{const v=i?b:''; return '<button class="pm-chip'+(promoBrand_===v?' on':'')+'" onclick="promoSetBrand_(\''+esc_(v).replace(/'/g,"\\'")+'\')">'+esc_(b)+'</button>';}).join(''):'';
+  document.getElementById('pm-conds').innerHTML=conds.length>1?['ทุกสภาพ'].concat(conds).map((c,i)=>{const v=i?c:''; return '<button class="pm-chip'+(promoCond_===v?' on':'')+'" onclick="promoSetCond_(\''+esc_(v).replace(/'/g,"\\'")+'\')">'+esc_(c)+'</button>';}).join(''):'';
+  let list=promoItems_.filter(x=>(!promoBrand_||x.brand===promoBrand_)&&(!promoCond_||x.cond===promoCond_)&&(!q||(x.brand+' '+x.model+' '+x.cap+' '+x.cond+' '+x.promo).toLowerCase().includes(q)));
+  // จัดกลุ่ม: ยี่ห้อ+รุ่น+ความจุ+สภาพ
+  const groups=[], idx={};
+  list.forEach(x=>{ const k=[x.brand,x.model,x.cap,x.cond].join('|'); if(!(k in idx)){ idx[k]=groups.length; groups.push({brand:x.brand,model:x.model,cap:x.cap,cond:x.cond,price:x.price,img:x.img,promo:x.promo,terms:x.terms,until:x.until,staffNote:[],opts:[]}); }
+    const g=groups[idx[k]]; g.opts.push(x); if(!g.price&&x.price) g.price=x.price; if(!g.img&&x.img) g.img=x.img; if(!g.promo&&x.promo) g.promo=x.promo; if(!g.terms&&x.terms) g.terms=x.terms; if(x.until&&(!g.until||x.until<g.until)) g.until=x.until; if(x.staffNote) g.staffNote.push(x.staffNote); });
+  document.getElementById('pm-count').textContent=promoItems_.length?('· '+groups.length+' รุ่น · อัปเดต '+esc_(promoUpdated_)):'';
+  const body=document.getElementById('pm-body');
+  if(!promoItems_.length){ body.innerHTML='<div style="text-align:center;color:var(--tx2);padding:34px;line-height:1.7"><i class="ti ti-discount-2" style="font-size:34px;color:var(--tx3)"></i><br>ยังไม่มีโปรโมชั่น<br><span style="font-size:12px">เพิ่มข้อมูลในชีต "โปรผ่อนมือถือ" ของ Google Sheets แล้วกด "รีเฟรช"</span></div>'; }
+  else if(!groups.length){ body.innerHTML='<div style="text-align:center;color:var(--tx2);padding:34px">ไม่พบรุ่นที่ค้นหา</div>'; }
+  else body.innerHTML='<div class="pm-grid">'+groups.map(g=>{
+    const ms=[]; for(let k=1;k<=12;k++){ if(g.opts.some(o=>o.inst&&o.inst[k])) ms.push(k); }
+    const tbl=ms.length?'<div class="pm-tbl-wrap"><table class="pm-tbl"><thead><tr><th>เงินดาวน์</th>'+ms.map(k=>'<th>'+k+' งวด</th>').join('')+'</tr></thead><tbody>'+
+      g.opts.slice().sort((a,b)=>a.down-b.down).map(o=>'<tr><td>'+(o.down>0?'฿'+promoFmt_(o.down):'ไม่มีดาวน์')+'</td>'+ms.map(k=>o.inst&&o.inst[k]?'<td class="m">฿'+promoFmt_(o.inst[k])+'</td>':'<td class="na">–</td>').join('')+'</tr>').join('')+'</tbody></table></div><div class="pm-unit">ค่างวดต่อเดือน (บาท)</div>':'<div class="pm-unit" style="padding:8px 16px">ยังไม่ได้กรอกค่างวด</div>';
+    const untilTxt=g.until?'<span class="pm-until">โปรถึง '+esc_(g.until.split('-').reverse().join('/'))+'</span>':'';
+    return '<div class="pm-card"><div class="pm-head">'+(g.img?'<img class="pm-img" src="'+esc_(g.img)+'" alt="" onerror="this.style.display=\'none\'">':'')+
+      '<div style="min-width:0"><div class="pm-brand">'+esc_(g.brand)+'</div><div class="pm-model">'+esc_(g.model)+'</div><div class="pm-tags">'+(g.cap?'<span class="pm-tag cap">'+esc_(g.cap)+'</span>':'')+'<span class="pm-tag '+(/สอง/.test(g.cond)?'used':'new')+'">'+esc_(g.cond)+'</span></div></div></div>'+
+      (g.price?'<div class="pm-price">ราคาเครื่อง <b>฿'+promoFmt_(g.price)+'</b></div>':'')+
+      (g.promo?'<div class="pm-promo">🎁 '+esc_(g.promo)+'</div>':'')+tbl+
+      ((g.terms||untilTxt)?'<div class="pm-terms">'+(g.terms?'<div>📄 '+esc_(g.terms)+'</div>':'')+(untilTxt?'<div>'+untilTxt+'</div>':'')+'</div>':'')+
+      (g.staffNote.length?'<div class="pm-staff pm-hide-show">📝 '+esc_(g.staffNote.join(' · '))+'</div>':'')+'</div>';
+  }).join('')+'</div>';
+  document.getElementById('pm-help').innerHTML='<b>วิธีเพิ่ม/แก้โปร:</b> เปิด Google Sheets → แท็บ "โปรผ่อนมือถือ" → 1 แถว = 1 รุ่น + 1 ความจุ + 1 ตัวเลือกเงินดาวน์ (รุ่นเดียวกันมีหลายดาวน์ให้เพิ่มหลายแถว) · ใส่ค่างวดต่อเดือนในช่อง "ผ่อน 1–12 งวด" เว้นช่องที่ไม่มีโปรให้ว่าง · ช่อง "แสดง" ใส่ "ไม่" เพื่อซ่อน · ข้อมูลเดียวกันทุกสาขา';
 }
 // INIT
 // ============================================================
