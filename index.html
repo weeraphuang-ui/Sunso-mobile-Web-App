@@ -490,6 +490,19 @@ input:invalid{outline:none!important;box-shadow:none!important;border-color:var(
 body.pm-show .pm-hide-show,body.pm-show .sidebar,body.pm-show .sidebar-toggle-mobile,body.pm-show #btn-theme,body.pm-show #user-chip{display:none!important}
 body.pm-show .bar{display:none!important}
 body.pm-show #pg-promo{padding:16px}
+/* ===== หน้า Link Payment Finance: การ์ดใหญ่ สีตามแบรนด์ไฟแนนซ์ ===== */
+#pg-paylink{padding:16px}
+.pl-wrap{max-width:760px;margin:0 auto}
+.pl-intro{font-size:15px;line-height:1.6;color:var(--tx2);margin:2px 0 16px}
+.pl-card{display:block;text-decoration:none!important;border-radius:20px;padding:22px 24px;margin:0 0 16px;color:#fff!important;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .12s}
+.pl-card:active{transform:scale(.985)}
+.pl-card .pl-no{display:inline-block;font-size:14px;font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.pl-card .pl-name{font-size:30px;font-weight:800;line-height:1.2}
+.pl-card .pl-sub{font-size:16px;opacity:.92;margin:4px 0 14px}
+.pl-card .pl-go{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border-radius:14px;padding:16px 12px;font-size:22px;font-weight:800}
+.pl-card .pl-url{font-size:12px;opacity:.75;margin-top:10px;word-break:break-all;text-align:center}
+.pl-note{font-size:14px;line-height:1.7;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:12px 16px}
+
 body.pm-show .pm-model{font-size:21px}body.pm-show .pm-tbl{font-size:16px}body.pm-show .pm-tbl th{font-size:14px}
 body.pm-show .pm-grid{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
 .pm-exit{display:none;position:fixed;right:14px;bottom:16px;z-index:60;padding:10px 16px;border-radius:999px;background:#111827;color:#fff;border:none;font-family:inherit;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer}
@@ -574,6 +587,7 @@ body.pm-show .pm-exit{display:block}
       <button class="nb" onclick="tab('credentials',this)"><i class="ti ti-key"></i><span class="nb-label">ข้อมูลรหัสผ่านร้าน</span></button>
       <button class="nb" onclick="tab('service-price',this)"><i class="ti ti-receipt-2"></i><span class="nb-label">ค่าบริการงานบริการ</span></button>
       <button class="nb" onclick="tab('promo',this)"><i class="ti ti-discount-2"></i><span class="nb-label">โปรผ่อนมือถือ</span></button>
+      <button class="nb" onclick="tab('paylink',this)"><i class="ti ti-qrcode"></i><span class="nb-label">Link Payment Finance</span></button>
       <button class="nb" onclick="tab('price-eval',this)"><i class="ti ti-calculator"></i><span class="nb-label">ประเมินราคารับซื้อ/จำนำ</span></button>
       <button class="nb" onclick="tab('repair-quote',this)"><i class="ti ti-tool"></i><span class="nb-label">ระบบประเมินงานซ่อม</span></button>
       <button class="nb" onclick="tab('learning',this)"><i class="ti ti-school"></i><span class="nb-label">การเรียนรู้</span></button>
@@ -2421,6 +2435,39 @@ body.pm-show .pm-exit{display:block}
   <div id="pm-body"><div style="text-align:center;color:var(--tx2);padding:30px">กำลังโหลด...</div></div>
   <div class="pm-hide-show" id="pm-help" style="margin-top:14px;font-size:12px;color:var(--tx2);line-height:1.6"></div>
   <button class="pm-exit" onclick="promoShowMode_(false)"><i class="ti ti-x"></i> ออกจากโหมดโชว์ลูกค้า</button>
+</div>
+<div id="pg-paylink" class="pg">
+  <div class="pl-wrap">
+    <div class="shead"><span style="font-size:16px;font-weight:700;color:var(--tx)"><i class="ti ti-qrcode" style="color:var(--ac)"></i> Link Payment Finance</span></div>
+    <div class="pl-intro">ลูกค้าค้างชำระและไม่มี QR Code → กดปุ่มของไฟแนนซ์ที่ลูกค้าผ่อนอยู่ แล้วกรอกข้อมูลลูกค้าในหน้านั้นเพื่อเช็คยอดและจ่ายค่างวด</div>
+
+    <!-- สีการ์ด: แก้ที่ style="background:..." ของแต่ละการ์ด / ลิงก์: แก้ที่ href -->
+    <a class="pl-card" style="background:#0E1E63" href="https://www.vyvr.co/payment" target="_blank" rel="noopener">
+      <span class="pl-no">1</span>
+      <div class="pl-name">ไวเวอร์ (Vyvr)</div>
+      <div class="pl-sub">Samsung Finance+ · เช็คยอดค้างและจ่ายค่างวด</div>
+      <div class="pl-go" style="color:#0E1E63"><i class="ti ti-external-link"></i> เปิดหน้าชำระเงิน</div>
+      <div class="pl-url">vyvr.co/payment · ต้องใช้ เลขบัตรประชาชน + เบอร์ที่ลงทะเบียน</div>
+    </a>
+
+    <a class="pl-card" style="background:#E8590C" href="https://qr.rocketboost.co.th/" target="_blank" rel="noopener">
+      <span class="pl-no">2</span>
+      <div class="pl-name">Rocket Boost</div>
+      <div class="pl-sub">เรียกดู QR Code ชำระค่างวด</div>
+      <div class="pl-go" style="color:#E8590C"><i class="ti ti-external-link"></i> เปิดหน้า QR</div>
+      <div class="pl-url">qr.rocketboost.co.th</div>
+    </a>
+
+    <a class="pl-card" style="background:#0B7A75" href="https://qr.sgcapital.co.th/view/qr" target="_blank" rel="noopener">
+      <span class="pl-no">3</span>
+      <div class="pl-name">SG Capital</div>
+      <div class="pl-sub">เรียกดู QR Code ชำระค่างวด</div>
+      <div class="pl-go" style="color:#0B7A75"><i class="ti ti-external-link"></i> เปิดหน้า QR</div>
+      <div class="pl-url">qr.sgcapital.co.th/view/qr</div>
+    </a>
+
+    <div class="pl-note"><b>หมายเหตุ:</b> ลิงก์จะเปิดในแท็บใหม่ ข้อมูลที่ลูกค้ากรอกอยู่ที่เว็บของไฟแนนซ์โดยตรง ระบบของร้านไม่เก็บข้อมูลนี้ เมื่อลูกค้าจ่ายเสร็จให้บันทึกการชำระในระบบผ่อนชำระตามปกติ</div>
+  </div>
 </div>
 <div id="pg-users" class="pg">
   <div class="shead" style="flex-wrap:wrap;gap:8px">
