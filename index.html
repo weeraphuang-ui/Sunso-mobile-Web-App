@@ -490,6 +490,39 @@ input:invalid{outline:none!important;box-shadow:none!important;border-color:var(
 body.pm-show .pm-hide-show,body.pm-show .sidebar,body.pm-show .sidebar-toggle-mobile,body.pm-show #btn-theme,body.pm-show #user-chip{display:none!important}
 body.pm-show .bar{display:none!important}
 body.pm-show #pg-promo{padding:16px}
+/* ===== หน้า โปรผ่อนกับร้าน (คำนวณจากสต็อกพร้อมขาย) ===== */
+#pg-finplan{padding:16px}
+.fp-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.fp-bar input[type=text],.fp-bar select,.fp-bar input[type=number]{padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf2);color:var(--tx);font-size:15px;outline:none;font-family:inherit}
+.fp-bar input[type=text]{flex:1;min-width:200px}
+.fp-lab{font-size:13px;font-weight:700;color:var(--tx2)}
+.fp-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.fp-chip{padding:9px 16px;border-radius:999px;border:1.5px solid var(--bd);background:var(--sf2);color:var(--tx);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.fp-chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.fp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fp-card{border:1px solid var(--bd);background:var(--sf);border-radius:14px;padding:14px;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.fp-card:active{transform:scale(.985)}
+.fp-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fp-name{font-size:17px;font-weight:800;color:var(--tx);line-height:1.3}
+.fp-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(217,119,6,.15);color:#b45309;margin-left:6px;vertical-align:middle}
+.fp-price{font-size:24px;font-weight:900;color:var(--ac);margin:6px 0 2px}
+.fp-sub{font-size:12.5px;color:var(--tx2)}
+.fp-promo{margin-top:6px;font-size:14px;font-weight:700;color:#b45309}
+.fp-mini{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--sf2);font-size:14px;color:var(--tx);line-height:1.5}
+.fp-mini b{font-size:16px}
+#fp-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);overflow-y:auto;padding:14px}
+#fp-modal .fp-box{max-width:860px;margin:0 auto;background:var(--sf);border-radius:18px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.fp-mh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+.fp-mname{font-size:24px;font-weight:900;color:var(--tx);line-height:1.25}
+.fp-mprice{font-size:30px;font-weight:900;color:var(--ac)}
+.fp-x{border:none;background:var(--sf2);color:var(--tx);width:44px;height:44px;border-radius:12px;font-size:22px;cursor:pointer;flex:none}
+.fp-down{font-size:20px;font-weight:800;margin:6px 0 12px;color:var(--tx)}
+.fp-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fp-m{border:1.5px solid var(--bd);border-radius:14px;padding:12px 8px;text-align:center;background:var(--sf2)}
+.fp-m .n{font-size:15px;font-weight:700;color:var(--tx2)}
+.fp-m .a{font-size:26px;font-weight:900;color:var(--ac);line-height:1.2}
+.fp-m .u{font-size:12px;color:var(--tx2)}
+
 /* ===== หน้า Link Payment Finance: การ์ดใหญ่ สีตามแบรนด์ไฟแนนซ์ ===== */
 #pg-paylink{padding:16px}
 .pl-wrap{max-width:760px;margin:0 auto}
@@ -587,6 +620,7 @@ body.pm-show .pm-exit{display:block}
       <button class="nb" onclick="tab('credentials',this)"><i class="ti ti-key"></i><span class="nb-label">ข้อมูลรหัสผ่านร้าน</span></button>
       <button class="nb" onclick="tab('service-price',this)"><i class="ti ti-receipt-2"></i><span class="nb-label">ค่าบริการงานบริการ</span></button>
       <button class="nb" onclick="tab('promo',this)"><i class="ti ti-discount-2"></i><span class="nb-label">โปรผ่อนมือถือ</span></button>
+      <button class="nb" onclick="tab('finplan',this)"><i class="ti ti-device-mobile-dollar"></i><span class="nb-label">โปรผ่อนกับร้าน</span></button>
       <button class="nb" onclick="tab('paylink',this)"><i class="ti ti-qrcode"></i><span class="nb-label">Link Payment Finance</span></button>
       <button class="nb" onclick="tab('price-eval',this)"><i class="ti ti-calculator"></i><span class="nb-label">ประเมินราคารับซื้อ/จำนำ</span></button>
       <button class="nb" onclick="tab('repair-quote',this)"><i class="ti ti-tool"></i><span class="nb-label">ระบบประเมินงานซ่อม</span></button>
@@ -2466,9 +2500,37 @@ body.pm-show .pm-exit{display:block}
       <div class="pl-url">qr.sgcapital.co.th/view/qr</div>
     </a>
 
+    <a class="pl-card" style="background:#1428A0" href="https://custdue.kbjcapital.co.th/" target="_blank" rel="noopener">
+      <span class="pl-no">4</span>
+      <div class="pl-name">KBJ Capital</div>
+      <div class="pl-sub">Samsung Finance Plus · ตรวจยอดชำระค่างวด</div>
+      <div class="pl-go" style="color:#1428A0"><i class="ti ti-external-link"></i> เปิดหน้าตรวจยอด</div>
+      <div class="pl-url">custdue.kbjcapital.co.th</div>
+    </a>
+
     <div class="pl-note"><b>หมายเหตุ:</b> ลิงก์จะเปิดในแท็บใหม่ ข้อมูลที่ลูกค้ากรอกอยู่ที่เว็บของไฟแนนซ์โดยตรง ระบบของร้านไม่เก็บข้อมูลนี้ เมื่อลูกค้าจ่ายเสร็จให้บันทึกการชำระในระบบผ่อนชำระตามปกติ</div>
   </div>
 </div>
+<div id="pg-finplan" class="pg">
+  <div class="shead" style="flex-wrap:wrap;gap:8px">
+    <span style="font-size:16px;font-weight:700;color:var(--tx)"><i class="ti ti-device-mobile-dollar" style="color:var(--ac)"></i> โปรผ่อนกับร้าน <span id="fp-cnt" style="font-size:12px;font-weight:600;color:var(--tx2)"></span></span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn bc" id="fp-sync" style="display:none" onclick="fpSync_()"><i class="ti ti-playlist-add"></i> เติมรุ่นใหม่จากสต็อก</button><button class="btn bc" onclick="fpOpen_(true)"><i class="ti ti-refresh"></i> รีเฟรชข้อมูลจากชีต</button></div>
+  </div>
+  <div class="fp-bar">
+    <input type="text" id="fp-q" placeholder="ค้นหารุ่น เช่น A07, iPhone 13, 128G..." oninput="fpRender_()">
+    <select id="fp-store" onchange="fpRender_()"><option value="">ทุกสาขา</option><option>SS1</option><option>SS2</option><option>SS3</option><option>SS4</option><option>SS5</option></select>
+  </div>
+  <div class="fp-bar">
+    <span class="fp-lab">เงินดาวน์</span>
+    <div class="fp-chips" id="fp-downchips" style="margin:0"></div>
+    <span class="fp-lab" style="margin-left:8px">ดอกเบี้ย/เดือน %</span>
+    <input type="number" id="fp-rate" value="8" min="0" max="100" step="0.5" style="width:90px" oninput="fpRate_()">
+  </div>
+  <div class="fp-chips" id="fp-brands"></div>
+  <div class="fp-grid" id="fp-list"><div style="color:var(--tx2);padding:20px">กำลังโหลด...</div></div>
+  <div id="fp-foot" style="margin-top:12px;font-size:12px;color:var(--tx2);line-height:1.6"></div>
+</div>
+<div id="fp-modal" onclick="if(event.target===this)fpClose_()"><div class="fp-box" id="fp-box"></div></div>
 <div id="pg-users" class="pg">
   <div class="shead" style="flex-wrap:wrap;gap:8px">
     <span style="font-size:14px;font-weight:600;color:var(--tx)"><i class="ti ti-users-group" style="color:var(--ac)"></i> บัญชีผู้ใช้ และประวัติการทำรายการ</span>
@@ -4345,6 +4407,7 @@ function tab(p, btn) {
   closeMobileSidebar(); // ปิดเมนูมือถือทันทีที่เลือกหน้า
   if(p==='users'){ usersTab_('accounts'); loadUsers_(); }
   if(p==='promo'){ promoLoad_(false); } else document.body.classList.remove('pm-show');
+  if(p==='finplan'){ fpOpen_(false); }
   try{ autoFillStaffSelects_(); }catch(e){}
   // เช็คอิน
   if(p === 'checkin') {
@@ -4419,7 +4482,7 @@ async function fetchWithRetry(url, options, retries=2, delayMs=800, timeoutMs=25
   }
 }
 // ===== บังคับระบุชื่อผู้ทำรายการ ทุกรายการที่เพิ่ม/แก้ไข/ลบ/โอน/ขาย =====
-const OPERATOR_SKIP = new Set(['userLogin','userMe','changePassword','updateProfile','setAuthConfig','getUsers','getLogs','runLineBot','lineOA','saveSystemSettings','saveLineConfig','findTelegramChats','testTelegram','savePosCart','recalcCash','importPriceReference','aiRepairRef','saveRepairRef','checkin','getRows']);
+const OPERATOR_SKIP = new Set(['userLogin','userMe','changePassword','updateProfile','setAuthConfig','getUsers','getLogs','runLineBot','lineOA','saveSystemSettings','saveLineConfig','findTelegramChats','testTelegram','syncFinPlanFromStock','savePosCart','recalcCash','importPriceReference','aiRepairRef','saveRepairRef','checkin','getRows']);
 let _lastOperator = {name:'', t:0};
 function needsOperator_(p){
   const a = p && p.action;
@@ -4452,7 +4515,7 @@ function askOperator(){
   return _opPending;
 }
 // ===== หลอดโหลดกลาง สำหรับทุกกิจกรรมที่เขียนข้อมูล =====
-const WRITE_PROG_QUIET=new Set(['findTelegramChats','testTelegram','savePosCart','saveSystemSettings','saveLineConfig','runLineBot','lineOA','notifyCheckinBot6','heartbeat']);   // งานเบื้องหลัง ไม่ต้องเด้ง
+const WRITE_PROG_QUIET=new Set(['findTelegramChats','testTelegram','syncFinPlanFromStock','savePosCart','saveSystemSettings','saveLineConfig','runLineBot','lineOA','notifyCheckinBot6','heartbeat']);   // งานเบื้องหลัง ไม่ต้องเด้ง
 function writeProgLabel_(a){
   a=String(a||'');
   if(/^transfer/i.test(a)) return 'กำลังโอนย้ายสินค้า';
@@ -5712,6 +5775,100 @@ function calcInstall(){
 }
 
 // ตั้งอัตราดอกเบี้ยจากปุ่ม preset
+
+// ============================================================
+// โปรผ่อนกับร้าน: ข้อมูลรุ่น/ราคา/ตั้งค่า อยู่ในชีต "โปรผ่อนกับร้าน" + "ตั้งค่าโปรผ่อนร้าน" (แก้ในชีต หน้านี้ดึงมาแสดงและคำนวณงวด)
+// ดอกเบี้ยแบบ flat ต่อเดือนเหมือนหน้า "คำนวณผ่อน": ยอดผ่อน = (ยอดจัด × (1 + ดอก × งวด)) ÷ งวด ปัดขึ้นตามค่าในชีต (ค่าเริ่มต้น 10 บาท)
+// ไม่แสดงต้นทุน / ยอดรวมทั้งสัญญา / ดอกเบี้ยรวม ในหน้านี้ (พนักงานโชว์ลูกค้าได้)
+// ============================================================
+let fpSet={rate:8,downs:[10,20,30],defDown:20,maxMonths:24,roundTo:10,hideNoStock:false};
+let fpDown=0.2, fpBrand='', fpSel='', _fpGroups=[], fpUpdated='', fpInit=false, fpRateSeen=null;
+function fpMonthly_(fin,rate,m){ const r=fpSet.roundTo||10; return Math.ceil(fin*(1+rate*m)/m/r)*r; }
+function fpRateVal_(){ const r=parseFloat((document.getElementById('fp-rate')||{}).value); return (isNaN(r)||r<0?fpSet.rate:r)/100; }
+function fpBaht_(n){ return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0}); }
+function fpApplyData_(d){
+  fpSet=Object.assign({rate:8,downs:[10,20,30],defDown:20,maxMonths:24,roundTo:10,hideNoStock:false},(d&&d.settings)||{});
+  fpUpdated=(d&&d.updated)||'';
+  if(!fpInit){ fpDown=fpSet.defDown/100; fpInit=true; }
+  if(!fpSet.downs.some(x=>Math.abs(x/100-fpDown)<1e-9)) fpDown=fpSet.defDown/100;
+  if(fpRateSeen!==fpSet.rate){ const el=document.getElementById('fp-rate'); if(el) el.value=fpSet.rate; fpRateSeen=fpSet.rate; }   // เปลี่ยนค่าในชีต → อัปเดตช่องดอกเบี้ยตาม
+  _fpGroups=((d&&d.items)||[]).map(it=>({
+    key:'r'+it.row, name:(it.model+(it.cap?' '+it.cap:'')).trim(), tag:(it.cond&&it.cond!=='มือ1')?it.cond:'', cap:it.cap||'', brand:it.brand||'อื่นๆ',
+    price:it.price, qty:Number(it.stock)||0, by:it.by||{}, promo:it.promo||'', staffNote:it.staffNote||'' }));
+}
+async function fpOpen_(force){
+  fpDownChips_(); fpRender_();
+  const list=document.getElementById('fp-list');
+  if(!_fpGroups.length && list) list.innerHTML='<div style="color:var(--tx2);padding:20px">กำลังโหลด...</div>';
+  try{
+    const r=await apiGet({action:'getFinPlan'});
+    if(r.result!=='success') throw new Error(r.message||'โหลดไม่สำเร็จ');
+    fpApplyData_(r.data||{});
+    fpDownChips_(); fpRender_(); if(fpSel) fpDetail_(fpSel);
+  }catch(e){ if(list && !_fpGroups.length) list.innerHTML='<div style="color:var(--rd);padding:20px">'+esc_(e.message||e)+'</div>'; else toast('❌ รีเฟรชไม่สำเร็จ: '+(e.message||e),'err'); }
+  const ab=document.getElementById('fp-sync'); if(ab) ab.style.display=isAdmin_()?'':'none';
+}
+async function fpSync_(){
+  if(!(await bigConfirm('เติมรุ่นใหม่จากสต็อกที่ยังไม่มีในชีต "โปรผ่อนกับร้าน"?\n(ไม่แตะแถวเดิมและราคาที่แก้ไว้ — แถวใหม่จะมีราคาตามราคาปลีกในสต็อก แก้ราคาต่อในชีตได้)'))) return;
+  try{
+    toast('กำลังเติมรุ่นใหม่...','loading');
+    const r=await api({action:'syncFinPlanFromStock'});
+    if(r.result!=='success') throw new Error(r.message||'ไม่สำเร็จ');
+    toast('✅ เติมรุ่นใหม่ '+((r.data&&r.data.added)||0)+' รุ่น','ok'); fpOpen_(true);
+  }catch(e){ toast('❌ '+(e.message||e),'err'); }
+}
+function fpDownChips_(){
+  const el=document.getElementById('fp-downchips'); if(!el) return;
+  el.innerHTML=fpSet.downs.map(d=>`<button class="fp-chip${Math.abs(d/100-fpDown)<1e-9?' on':''}" onclick="fpSetDown_(${d/100})">ดาวน์ ${d}%</button>`).join('');
+}
+function fpSetDown_(d){ fpDown=d; fpDownChips_(); fpRender_(); if(fpSel) fpDetail_(fpSel); }
+function fpRate_(){ fpRender_(); if(fpSel) fpDetail_(fpSel); }
+function fpPickBrand_(b){ fpBrand=(fpBrand===b?'':b); fpRender_(); }
+function fpStockLine_(g){
+  if(g.qty>0) return 'มีในสต็อก '+g.qty+' เครื่อง · '+spEsc(Object.keys(g.by).sort().map(k=>k+' ×'+g.by[k]).join(' · '));
+  return '<span style="color:var(--rd);font-weight:700">ไม่มีในสต็อกตอนนี้</span>';
+}
+function fpRender_(){
+  const list=document.getElementById('fp-list'); if(!list) return;
+  const q=(document.getElementById('fp-q').value||'').toLowerCase().trim();
+  const st=(document.getElementById('fp-store')||{}).value||'';
+  const rate=fpRateVal_();
+  const base=_fpGroups.filter(g=>(!fpSet.hideNoStock||g.qty>0) && (!st||(g.by[st]>0)));
+  const brands=[...new Set(base.map(g=>g.brand))].sort((a,b)=>a.localeCompare(b,'th'));
+  if(fpBrand && !brands.includes(fpBrand)) fpBrand='';
+  document.getElementById('fp-brands').innerHTML=brands.length>1?brands.map(b=>`<button class="fp-chip${b===fpBrand?' on':''}" onclick="fpPickBrand_(decodeURIComponent('${encodeURIComponent(b).replace(/'/g,'%27')}'))">${spEsc(b)}</button>`).join(''):'';
+  const rows=base.filter(g=>(!fpBrand||g.brand===fpBrand) && (!q||(g.name+' '+g.brand+' '+g.cap+' '+g.tag).toLowerCase().includes(q)));
+  document.getElementById('fp-cnt').textContent='· '+rows.length+' รุ่น';
+  if(!rows.length){ if(_fpGroups.length) list.innerHTML='<div style="color:var(--tx2);padding:20px;font-size:15px">ไม่พบรุ่นที่ตรงกับที่ค้นหา</div>'; }
+  else list.innerHTML=rows.map(g=>{
+    const down=Math.round(g.price*fpDown), fin=g.price-down;
+    return `<div class="fp-card" onclick="fpDetail_(decodeURIComponent('${encodeURIComponent(g.key).replace(/'/g,'%27')}'))">
+      <div class="fp-name">${spEsc(g.name)}${g.tag?`<span class="fp-tag">${spEsc(g.tag)}</span>`:''}</div>
+      <div class="fp-price">฿${fpBaht_(g.price)}</div>
+      <div class="fp-sub">${fpStockLine_(g)}</div>
+      ${g.promo?`<div class="fp-promo">🎁 ${spEsc(g.promo)}</div>`:''}
+      <div class="fp-mini">ดาวน์ ${Math.round(fpDown*100)}% = <b>฿${fpBaht_(down)}</b><br>ผ่อน 12 งวด <b>฿${fpBaht_(fpMonthly_(fin,rate,12))}</b>/งวด</div>
+      ${g.staffNote?`<div class="fp-sub" style="margin-top:6px;color:#6b7280">📝 ${spEsc(g.staffNote)}</div>`:''}
+    </div>`; }).join('');
+  document.getElementById('fp-foot').innerHTML='ข้อมูลรุ่น/ราคาจากชีต "โปรผ่อนกับร้าน"'+(fpUpdated?' · โหลดเมื่อ '+spEsc(fpUpdated):'')+' · แก้ราคา/เพิ่มรุ่น/ปิดการแสดง ได้ในชีตแล้วกดรีเฟรช · ดอกเบี้ยและตัวเลือกดาวน์ตั้งในชีต "ตั้งค่าโปรผ่อนร้าน"';
+}
+function fpDetail_(key){
+  const g=_fpGroups.find(x=>x.key===key); if(!g) return; fpSel=key;
+  const rate=fpRateVal_(), down=Math.round(g.price*fpDown), fin=g.price-down;
+  const cards=[]; for(let m=1;m<=fpSet.maxMonths;m++) cards.push(`<div class="fp-m"><div class="n">ผ่อน ${m} งวด</div><div class="a">฿${fpBaht_(fpMonthly_(fin,rate,m))}</div><div class="u">ต่องวด</div></div>`);
+  document.getElementById('fp-box').innerHTML=`
+    <div class="fp-mh"><div><div class="fp-mname">${spEsc(g.name)}${g.tag?`<span class="fp-tag" style="font-size:13px">${spEsc(g.tag)}</span>`:''}</div>
+      <div class="fp-mprice">ราคาเครื่อง ฿${fpBaht_(g.price)}</div></div>
+      <button class="fp-x" onclick="fpClose_()" aria-label="ปิด">✕</button></div>
+    ${g.promo?`<div class="fp-promo" style="font-size:16px;margin:0 0 8px">🎁 ${spEsc(g.promo)}</div>`:''}
+    <div class="fp-chips">${fpSet.downs.map(d=>`<button class="fp-chip${Math.abs(d/100-fpDown)<1e-9?' on':''}" onclick="fpSetDown_(${d/100})">ดาวน์ ${d}%</button>`).join('')}</div>
+    <div class="fp-down">เงินดาวน์ ฿${fpBaht_(down)}</div>
+    <div class="fp-mgrid">${cards.join('')}</div>
+    <div style="margin-top:12px;font-size:12px;color:var(--tx2)">ยอดผ่อนต่องวด · เงื่อนไขเป็นไปตามที่ร้านอนุมัติ</div>`;
+  document.getElementById('fp-modal').style.display='block';
+}
+function fpClose_(){ fpSel=''; const m=document.getElementById('fp-modal'); if(m) m.style.display='none'; }
+
 function setRate(r, btn){
   const inp = document.getElementById('c-rate');
   if(inp) inp.value = r;
