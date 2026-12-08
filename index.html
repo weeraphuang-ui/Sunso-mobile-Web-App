@@ -6712,7 +6712,8 @@ function pickProduct(i){
 const prodOpen=new Set(); let _lastProdQ='';
 function toggleProdOpen(sku){ if(prodOpen.has(sku)) prodOpen.delete(sku); else prodOpen.add(sku); renderProducts(); }
 function prodStockDetail(p){
-  const rows=stockInventory.filter(v=>v.sku===p.sku && invShown_(v)).sort((x,y)=>String(x.store).localeCompare(String(y.store)));   // แสดงทุกสาขาเสมอ (ไม่ผูกกับตัวกรองสาขา)
+  const _sf=prodSF_();
+  const rows=stockInventory.filter(v=>v.sku===p.sku && invShown_(v) && (!_sf||v.store===_sf)).sort((x,y)=>String(x.store).localeCompare(String(y.store)));   // แสดงทุกสาขาเสมอ (ไม่ผูกกับตัวกรองสาขา)
   const col=st=>st==='พร้อมขาย'?'var(--gn)':st==='จอง'?'var(--am)':'var(--tx3)';
   if(!rows.length) return `<tr class="pdet"><td colspan="11" style="font-size:12px;color:var(--tx3);padding:10px 14px">ยังไม่มีสต็อกของสินค้านี้ — ไปที่แท็บ "รับสินค้า" หรือกด "เพิ่มสินค้า" แล้วใส่จำนวน</td></tr>`;
   // ชิ้นที่ไม่มี IMEI รวมแสดงเป็นบรรทัดเดียวต่อ (สาขา+สถานะ) — ชิ้นมี IMEI แสดงแยกเครื่อง
@@ -6739,9 +6740,10 @@ function prodStockDetail(p){
         ${g.single?`<button class="bsm" onclick="openInventoryEdit(${idx})" title="แก้ไขราคา/รายละเอียดเครื่องนี้"><i class="ti ti-pencil"></i></button>`:''}</td>
     </tr>`; }).join('');
 }
+function prodSF_(){ return (document.getElementById('prod-store-filter')||{}).value||''; }   // ตัวกรองสาขา: เลือกแล้วแสดงเฉพาะของสาขานั้น
 function prodStoreCells(p){
-  const by={};
-  stockInventory.forEach(v=>{ if(v.sku===p.sku && v.status==='พร้อมขาย') by[v.store]=(by[v.store]||0)+(Number(v.qty)||0); });
+  const by={}, sf=prodSF_();
+  stockInventory.forEach(v=>{ if(v.sku===p.sku && v.status==='พร้อมขาย' && (!sf||v.store===sf)) by[v.store]=(by[v.store]||0)+(Number(v.qty)||0); });
   const loaded=_prodInvLoaded||stockInventory.length;
   return ['SS1','SS2','SS3','SS4','SS5'].map(st=>{
     const n=by[st]||0;
@@ -6750,8 +6752,8 @@ function prodStoreCells(p){
 }
 function prodStockCell(p){
   if(!_prodInvLoaded && !stockInventory.length) return '<span style="color:var(--tx3)">…</span>';
-  const by={};
-  stockInventory.forEach(v=>{ if(v.sku===p.sku && v.status==='พร้อมขาย') by[v.store]=(by[v.store]||0)+(Number(v.qty)||0); });
+  const by={}, sf=prodSF_();
+  stockInventory.forEach(v=>{ if(v.sku===p.sku && v.status==='พร้อมขาย' && (!sf||v.store===sf)) by[v.store]=(by[v.store]||0)+(Number(v.qty)||0); });
   const tot=Object.values(by).reduce((a,b)=>a+b,0);
   if(!tot) return '<span style="color:var(--rd)">0</span>';
   const det=Object.keys(by).sort().map(k=>k+':'+by[k]).join(' · ');
@@ -6867,13 +6869,15 @@ function renderProducts(){
   if(gb&&lb){ [['group',gb],['list',lb]].forEach(([k,b])=>{ b.classList.toggle('bp',(forceList?'list':prodView)===k); b.classList.toggle('bc',(forceList?'list':prodView)!==k); b.style.display=forceList?'none':''; }); const lab=gb.previousElementSibling; if(lab&&lab.tagName==='SPAN') lab.style.display=forceList?'none':''; }
   const th=document.getElementById('products-thead');
   if(prodView==='list'||forceList){
-    th.innerHTML='<tr><th style="width:30px;text-align:center"><input type="checkbox" id="prod-chk-all" title="เลือกทั้งหมดที่แสดง" onclick="toggleSelAll(this.checked)"></th><th>รหัสสินค้า</th><th>ชื่อสินค้า</th><th>รายละเอียดสินค้า</th><th>หมวดหมู่</th><th>สาขา</th><th style="text-align:center">จำนวน</th><th>IMEI/Serial</th><th style="text-align:right">ราคาขาย</th><th>สถานะ</th><th>วันที่รับเข้า</th><th style="text-align:center">จัดการ</th></tr>';
+    th.innerHTML='<tr><th style="width:30px;text-align:center"><input type="checkbox" id="prod-chk-all" title="เลือกทั้งหมดที่แสดง" onclick="toggleSelAll(this.checked)"></th><th>รหัสสินค้า</th><th>ชื่อสินค้า</th><th>รายละเอียดสินค้า</th><th>หมวดหมู่</th><th>สาขา</th><th style="text-align:center">จำนวน</th><th>IMEI/Serial</th><th style="text-align:right">ราคาขาย</th><th>สถานะ</th><th>วันที่รับเข้า</th>'+(prodScope==='all'?'<th>วันที่ขายออก</th><th>วันที่คืนเข้า Stock<br><span style="font-weight:400;font-size:10px">(ยกเลิกขาย)</span></th>':'')+'<th style="text-align:center">จัดการ</th></tr>';
     const _l=renderProductsList(); updateBulkBar(); updateSplitHint(); return _l;
   }
   th.innerHTML='<tr><th style="width:30px;text-align:center"><input type="checkbox" id="prod-chk-all" title="เลือกทั้งหมดที่แสดง" onclick="toggleSelAll(this.checked)"></th><th>ชื่อสินค้า</th><th>หมวดหมู่</th><th style="text-align:right;white-space:nowrap">ราคา<br><span style="font-weight:400;font-size:10px">/ ต้นทุน</span></th><th style="text-align:center">รวม</th><th style="text-align:center">SS1</th><th style="text-align:center">SS2</th><th style="text-align:center">SS3</th><th style="text-align:center">SS4</th><th style="text-align:center">SS5</th><th style="text-align:center">จัดการ</th></tr>';
   const _r=renderProductsGrouped(); updateBulkBar(); updateSplitHint(); return _r;
 }
+function invDtCell_(s){ if(!s) return '<span style="color:var(--tx3)">-</span>'; const m=String(s).match(/^(\d{2}\/\d{2}\/\d{4})(?: (\d{2}:\d{2}))?/); return m?(m[1]+(m[2]?`<div style="font-size:10px;color:var(--tx3)">${m[2]} น.</div>`:'')):spEsc(s); }
 function renderProductsList(){
+  const _dt=(prodScope==='all');
   const q=(document.getElementById('prod-search').value||'').toLowerCase();
   const cat=document.getElementById('prod-cat-filter').value;
   const sf=(document.getElementById('prod-store-filter')||{}).value||'';
@@ -6887,7 +6891,7 @@ function renderProductsList(){
   document.getElementById('stock-prod-cnt').textContent=rows.length+' รายการ';
   const tbody=document.getElementById('products-tbody');
   if(!rows.length){
-    tbody.innerHTML=`<tr><td colspan="12" style="text-align:center;color:var(--tx3);padding:18px">${(_prodInvLoaded||stockInventory.length)?'ไม่พบรายการสต็อกที่ตรงกับตัวกรอง':'กำลังโหลดสต็อก… (หรือกด Refresh)'}</td></tr>`;
+    tbody.innerHTML=`<tr><td colspan="14" style="text-align:center;color:var(--tx3);padding:18px">${(_prodInvLoaded||stockInventory.length)?'ไม่พบรายการสต็อกที่ตรงกับตัวกรอง':'กำลังโหลดสต็อก… (หรือกด Refresh)'}</td></tr>`;
     document.getElementById('prod-row-cnt').textContent='ยังไม่มีรายการ'; return;
   }
   const _lim=parseInt((document.getElementById('prod-limit')||{}).value)||0;   // ตามช่อง "แสดง N" — เดิมวาดทุกแถวพร้อมกัน (หลายพันแถวทำให้หน้าค้าง)
@@ -6909,6 +6913,7 @@ function renderProductsList(){
       <td style="text-align:right;font-weight:700;white-space:nowrap">${Number(v.price||0).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
       <td>${statusBadge('ในถังขยะ')}</td>
       <td style="font-size:11px;color:var(--tx2)">${spEsc(v.receivedDate)}</td>
+      ${_dt?'<td style="font-size:11px">-</td><td style="font-size:11px">-</td>':''}
       <td style="text-align:center"><button class="bsm" onclick="invRestoreOne(${v.rowNumber},'${spEsc(v.sku)}')" title="กู้คืนกลับเข้าคลัง" style="color:var(--gn)"><i class="ti ti-rotate"></i> กู้คืน</button></td>
     </tr>`;
     return `<tr class="prow">
@@ -6923,6 +6928,7 @@ function renderProductsList(){
       <td style="text-align:right;font-weight:700;white-space:nowrap">${invPrice_(v,p).toLocaleString('en-US',{minimumFractionDigits:2})}</td>
       <td>${statusBadge(v.status)}</td>
       <td style="font-size:11px;color:var(--tx2)">${spEsc(v.receivedDate)}</td>
+      ${_dt?`<td style="font-size:11px;color:var(--tx2);white-space:nowrap">${v.status==='ขายแล้ว'||v.soldDate?invDtCell_(v.soldDate):'<span style="color:var(--tx3)">-</span>'}</td><td style="font-size:11px;color:var(--gn);white-space:nowrap">${invDtCell_(v.returnDate)}</td>`:''}
       <td style="text-align:center;white-space:nowrap">
         ${(prodScope==='all'&&v.status==='ขายแล้ว')?`<button class="bsm" onclick="invRevertSold(${v.rowNumber})" title="ยกเลิกรายการขาย — คืนเข้าคลัง" style="color:var(--gn)"><i class="ti ti-arrow-back-up"></i> คืนเข้าคลัง</button>`:''}
         ${canMove?`<button class="bsm" onclick="openInvTransfer('${spEsc(v.sku)}',${idx})" title="โอนย้ายไปสาขาอื่น" style="color:var(--pu)"><i class="ti ti-arrows-exchange"></i></button>`:''}
@@ -6952,13 +6958,14 @@ function invPrice_(v,p){ return (Number(v&&v.price)>0)?Number(v.price):Number((p
 function invCost_(v,p){ return (Number(v&&v.cost)>0)?Number(v.cost):Number((p||{}).cost)||0; }
 // ราคาต่ำสุดของสินค้าชิ้นที่ยังอยู่ในคลัง (ไม่มีชิ้นในคลัง ใช้ราคาของสินค้า) — ราคาจริงแต่ละเครื่องดูได้เมื่อกดขยาย
 function prodPriceStat_(p){
-  const ps=stockInventory.filter(v=>v.sku===p.sku && v.status==='พร้อมขาย' && (Number(v.qty)||0)>0);
+  const sf=prodSF_();
+  const ps=stockInventory.filter(v=>v.sku===p.sku && v.status==='พร้อมขาย' && (Number(v.qty)||0)>0 && (!sf||v.store===sf));
   if(!ps.length) return {avg:p.price||0, cost:p.cost||0, min:p.price||0, max:p.price||0, n:0};
   let n=0,mn=Infinity,mx=0,mc=0;
   ps.forEach(v=>{ const q=Number(v.qty)||1, pr=invPrice_(v,p); n+=q; if(pr<mn){ mn=pr; mc=invCost_(v,p); } mx=Math.max(mx,pr); });
   return {avg:mn, cost:mc, min:mn, max:mx, n};
 }
-function prodTotalStock(p){ let n=0; stockInventory.forEach(v=>{ if(v.sku===p.sku && v.status==='พร้อมขาย') n+=Number(v.qty)||0; }); return n; }
+function prodTotalStock(p){ let n=0; const sf=prodSF_(); stockInventory.forEach(v=>{ if(v.sku===p.sku && v.status==='พร้อมขาย' && (!sf||v.store===sf)) n+=Number(v.qty)||0; }); return n; }
 function renderProductsGrouped(){
   const q=(document.getElementById('prod-search').value||'').toLowerCase();
   const bq=(document.getElementById('prod-barcode').value||'').trim().toLowerCase();
@@ -6969,7 +6976,7 @@ function renderProductsGrouped(){
     const noteTxt=q?stockInventory.filter(v=>v.sku===p.sku).map(v=>v.note||'').join(' ').toLowerCase():'';   // ค้นหาในรายละเอียดสินค้าของแต่ละเครื่องด้วย
     if(!((txt.includes(q)||noteTxt.includes(q)) && (!cat||p.category===cat))) return false;
     if(bq && !(String(p.barcode||'').toLowerCase().includes(bq) || String(p.sku).toLowerCase().includes(bq))) return false;
-    if(sf && !stockInventory.some(v=>v.sku===p.sku && v.store===sf)) return false;
+    if(sf && !stockInventory.some(v=>v.sku===p.sku && v.store===sf && invShown_(v) && (prodScope==='all' || (Number(v.qty)||0)>0))) return false;   // เลือกสาขา → เฉพาะสินค้าที่สาขานั้นมีของจริง (ไม่นับแถวที่ขายไปแล้ว)
     if(_prodInvLoaded||stockInventory.length){
       const mine=stockInventory.filter(v=>v.sku===p.sku);
       if(prodScope!=='all'){ if(mine.length && !mine.some(v=>v.status!=='ขายแล้ว')) return false; }   // คลังสินค้า: ซ่อนสินค้าที่ขายหมดแล้ว (ไปดูใน "จัดการสินค้าทั้งหมด")
@@ -7000,7 +7007,7 @@ function renderProductsGrouped(){
   document.getElementById('prod-row-cnt').textContent=`แสดง ${shown.length}/${filtered.length} รายการ`+(filtered.length<stockProducts.length?` (ทั้งหมด ${stockProducts.length})`:'')+(shown.length<filtered.length?' — เลือก "แสดงทั้งหมด" เพื่อดูที่เหลือ':'');
   // แถวรวมยอดบนสุด: จำนวนสินค้าพร้อมขายของแต่ละร้าน ตามตัวกรองที่เลือก (หมวดหมู่ / ค้นหา / สาขา) — ไม่ผูกกับจำนวนที่แสดงต่อหน้า
   const _tot={SS1:0,SS2:0,SS3:0,SS4:0,SS5:0}; let _all=0; const _fs=new Set(filtered.map(p=>p.sku));
-  stockInventory.forEach(v=>{ if(_fs.has(v.sku) && v.status==='พร้อมขาย' && _tot[v.store]!==undefined){ const q=Number(v.qty)||0; _tot[v.store]+=q; _all+=q; } });
+  stockInventory.forEach(v=>{ if(_fs.has(v.sku) && v.status==='พร้อมขาย' && (!sf||v.store===sf) && _tot[v.store]!==undefined){ const q=Number(v.qty)||0; _tot[v.store]+=q; _all+=q; } });
   const _totRow=`<tr class="ptot"><td></td><td colspan="2" style="font-size:14px;font-weight:800;color:var(--ac)"><i class="ti ti-sum"></i> รวมสินค้าพร้อมขาย <span style="font-weight:600;color:var(--tx2);font-size:12px">(${filtered.length} รายการ${cat?' · '+spEsc(cat):''}${q?' · ค้นหา "'+spEsc(q)+'"':''})</span></td>
       <td></td><td style="text-align:center;font-size:20px;font-weight:900;color:var(--tx)">${_all.toLocaleString()}</td>
       ${['SS1','SS2','SS3','SS4','SS5'].map(st=>`<td style="text-align:center;font-size:20px;font-weight:900;color:${_tot[st]?'var(--gn)':'var(--tx3)'}">${_tot[st].toLocaleString()}</td>`).join('')}
