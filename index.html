@@ -490,6 +490,23 @@ input:invalid{outline:none!important;box-shadow:none!important;border-color:var(
 body.pm-show .pm-hide-show,body.pm-show .sidebar,body.pm-show .sidebar-toggle-mobile,body.pm-show #btn-theme,body.pm-show #user-chip{display:none!important}
 body.pm-show .bar{display:none!important}
 body.pm-show #pg-promo{padding:16px}
+/* ===== สีประจำร้าน: เห็นชัดว่ากำลังทำรายการที่ร้านไหน (POS / รายรับรายจ่าย) ===== */
+body{--sc:#2563eb}
+body[data-store="1"],.stb[data-s="1"]{--sc:#2563eb}
+body[data-store="2"],.stb[data-s="2"]{--sc:#16a34a}
+body[data-store="3"],.stb[data-s="3"]{--sc:#ea580c}
+body[data-store="4"],.stb[data-s="4"]{--sc:#9333ea}
+body[data-store="5"],.stb[data-s="5"]{--sc:#0891b2}
+#store-bar{display:none;position:fixed;top:0;left:0;right:0;height:6px;background:var(--sc);z-index:9998;pointer-events:none}
+body.store-on #store-bar{display:block}
+.stb-grp{display:flex;gap:6px;flex-wrap:wrap;width:100%;max-width:520px}
+.stb{flex:1;min-width:58px;padding:9px 6px;border-radius:10px;border:2px solid var(--sc);background:transparent;color:var(--sc);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s}
+.stb.on{background:var(--sc);color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.st-banner{display:none;align-items:center;gap:6px 12px;flex-wrap:wrap;background:var(--sc);color:#fff;border-radius:12px;padding:10px 16px;margin:0 0 10px;width:100%;max-width:100%;box-sizing:border-box;font-weight:800}
+.st-banner .n{font-size:22px;line-height:1.2}
+.st-banner .s{font-size:13px;font-weight:600;opacity:.95}
+.st-banner .w{background:#fff;color:#b91c1c;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+
 /* ===== หน้า โปรผ่อนกับร้าน (คำนวณจากสต็อกพร้อมขาย) ===== */
 #pg-finplan{padding:16px}
 .fp-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
@@ -544,6 +561,7 @@ body.pm-show .pm-exit{display:block}
 </style>
 </head>
 <body>
+<div id="store-bar"></div>
 <script>(function(){var de=document.documentElement;try{var s=JSON.parse(localStorage.getItem('sunso_session_v1')||'null');var ok=s&&s.token&&s.user&&Number(String(s.token).split('~')[2])>Date.now();if(!ok)de.classList.add('need-login');else if(s.user.role==='admin')de.classList.add('is-admin');}catch(e){de.classList.add('need-login');}})();</script>
 
 <!-- ===== หน้าเข้าสู่ระบบ ===== -->
@@ -656,28 +674,14 @@ body.pm-show .pm-exit{display:block}
     </div>
     <div id="inc-all-banner" style="display:none;width:100%;max-width:480px;padding:8px 12px;border-radius:9px;background:var(--sf2);border:1px solid var(--ac);color:var(--tx);font-size:12px;font-weight:600"><i class="ti ti-lock-open" style="color:var(--ac)"></i> สรุปภาพรวมบัญชีรวม SS1 + SS2 + SS3 + SS4 + SS5 <span style="font-weight:400;color:var(--tx3)">(ดูอย่างเดียว — เพิ่ม/แก้ไข/ลบ ทำที่หน้าของแต่ละร้าน)</span></div>
     <!-- store tabs -->
-    <div id="inc-store-tabs" style="display:flex;gap:4px;background:var(--sf2);border-radius:9px;padding:3px;width:100%;max-width:480px;flex-wrap:wrap">
-      <button id="inc-store-1" onclick="switchStore(1,this)"
-        style="flex:1;padding:6px 0;border-radius:7px;border:none;background:var(--ac);color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s">
-        🏪 SS1
-      </button>
-      <button id="inc-store-2" onclick="switchStore(2,this)"
-        style="flex:1;padding:6px 0;border-radius:7px;border:none;background:transparent;color:var(--nav)!important;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s">
-        🏪 SS2
-      </button>
-      <button id="inc-store-3" onclick="switchStore(3,this)"
-        style="flex:1;padding:6px 0;border-radius:7px;border:none;background:transparent;color:var(--nav)!important;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s">
-        🏪 SS3
-      </button>
-      <button id="inc-store-4" onclick="switchStore(4,this)"
-        style="flex:1;padding:6px 0;border-radius:7px;border:none;background:transparent;color:var(--nav)!important;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s">
-        🏪 SS4
-      </button>
-      <button id="inc-store-5" onclick="switchStore(5,this)"
-        style="flex:1;padding:6px 0;border-radius:7px;border:none;background:transparent;color:var(--nav)!important;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s">
-        🏪 SS5
-      </button>
+    <div id="inc-store-tabs" class="stb-grp">
+      <button id="inc-store-1" class="stb" data-s="1" onclick="switchStore(1,this)">🏪 SS1</button>
+      <button id="inc-store-2" class="stb" data-s="2" onclick="switchStore(2,this)">🏪 SS2</button>
+      <button id="inc-store-3" class="stb" data-s="3" onclick="switchStore(3,this)">🏪 SS3</button>
+      <button id="inc-store-4" class="stb" data-s="4" onclick="switchStore(4,this)">🏪 SS4</button>
+      <button id="inc-store-5" class="stb" data-s="5" onclick="switchStore(5,this)">🏪 SS5</button>
     </div>
+    <div id="inc-store-banner" class="st-banner"></div>
   </div>
 
   <!-- สรุป P&L แยกร้าน (เฉพาะหน้าสรุปรวม 5 ร้าน) -->
@@ -1951,15 +1955,16 @@ body.pm-show .pm-exit{display:block}
 
 <!-- ===== หน้า: ระบบขายสินค้าหน้าร้าน (POS) ===== -->
 <div id="pg-pos" class="pg">
+  <div id="pos-store-banner" class="st-banner"></div>
   <div class="shead" style="flex-wrap:wrap;gap:8px">
     <span style="font-size:14px;font-weight:600;color:var(--tx)"><i class="ti ti-shopping-cart" style="color:var(--ac)"></i> ระบบขายสินค้าหน้าร้าน (POS)</span>
     <button type="button" class="btn bc" id="btn-pos-refresh" style="padding:5px 12px;font-size:12.5px" onclick="posRefresh()"><i class="ti ti-refresh"></i> Refresh</button>
-    <div style="display:flex;gap:3px;background:var(--sf2);border-radius:8px;padding:3px">
-      <button id="pos-store-1" onclick="setPosStore(1,this)" style="padding:4px 10px;border-radius:6px;border:none;background:var(--ac);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">SS1</button>
-      <button id="pos-store-2" onclick="setPosStore(2,this)" style="padding:4px 10px;border-radius:6px;border:none;background:transparent;color:var(--nav);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">SS2</button>
-      <button id="pos-store-3" onclick="setPosStore(3,this)" style="padding:4px 10px;border-radius:6px;border:none;background:transparent;color:var(--nav);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">SS3</button>
-      <button id="pos-store-4" onclick="setPosStore(4,this)" style="padding:4px 10px;border-radius:6px;border:none;background:transparent;color:var(--nav);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">SS4</button>
-      <button id="pos-store-5" onclick="setPosStore(5,this)" style="padding:4px 10px;border-radius:6px;border:none;background:transparent;color:var(--nav);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">SS5</button>
+    <div class="stb-grp" style="width:auto">
+      <button id="pos-store-1" class="stb" data-s="1" onclick="setPosStore(1,this)">SS1</button>
+      <button id="pos-store-2" class="stb" data-s="2" onclick="setPosStore(2,this)">SS2</button>
+      <button id="pos-store-3" class="stb" data-s="3" onclick="setPosStore(3,this)">SS3</button>
+      <button id="pos-store-4" class="stb" data-s="4" onclick="setPosStore(4,this)">SS4</button>
+      <button id="pos-store-5" class="stb" data-s="5" onclick="setPosStore(5,this)">SS5</button>
     </div>
   </div>
 
@@ -4306,12 +4311,42 @@ function closeMobileSidebar(){
   document.getElementById('sidebar').classList.remove('mobile-open');
   document.getElementById('sidebar-backdrop').classList.remove('show');
 }
-function switchStore(s, btn){
-  currentStore = s; _rowsFrom=null; _rowsRec=null;
+
+// ===== ร้านที่กำลังทำรายการ (หน้ารายรับรายจ่าย / POS / เช็คอิน ใช้ร้านเดียวกัน) + สีประจำร้าน + กันลงผิดร้าน =====
+let activeStore_=0;
+function homeStore_(){ const m=/^SS(\d)$/.exec((SESSION&&SESSION.user&&SESSION.user.store)||''); return (m&&!isAdmin_())?Number(m[1]):0; }   // ร้านประจำของพนักงาน (Admin = 0 ไม่จำกัด)
+function storeBannerHtml_(n){
+  const h=homeStore_();
+  return `<span class="n">🏪 ร้าน SS${n}</span><span class="s">Sunso Mobile ${n} · กำลังทำรายการที่ร้านนี้</span>${h&&h!==n?`<span class="w">⚠️ ไม่ใช่ร้านประจำของคุณ (SS${h})</span>`:''}`;
+}
+function renderStoreUi_(){
   [1,2,3,4,5].forEach(n=>{
-    const b=document.getElementById('inc-store-'+n);
-    if(b){b.style.background=n===s?'var(--ac)':'transparent';b.style.color=n===s?'#fff':'var(--nav)';}
+    const a=document.getElementById('inc-store-'+n); if(a) a.classList.toggle('on',n===currentStore);
+    const b=document.getElementById('pos-store-'+n); if(b) b.classList.toggle('on',n===posStore);
   });
+  const ib=document.getElementById('inc-store-banner'), pb=document.getElementById('pos-store-banner');
+  const allMode=(document.getElementById('inc-all-banner')||{style:{}}).style.display==='block';
+  if(ib){ ib.innerHTML=storeBannerHtml_(currentStore); ib.style.display=allMode?'none':'flex'; }
+  if(pb){ pb.innerHTML=storeBannerHtml_(posStore); pb.style.display='flex'; }
+  const pg=document.querySelector('.pg.on'), id=pg?pg.id:'';
+  const n=id==='pg-pos'?posStore:(id==='pg-inc'?currentStore:0);
+  if(n && !(id==='pg-inc'&&allMode)){ document.body.setAttribute('data-store',n); document.body.classList.add('store-on'); }
+  else{ document.body.classList.remove('store-on'); if(!n) document.body.removeAttribute('data-store'); }
+}
+function storeWarnToast_(n){ const h=homeStore_(); if(h && n!==h) toast('⚠️ ตอนนี้อยู่ร้าน SS'+n+' ซึ่งไม่ใช่ร้านประจำของคุณ (SS'+h+')','err'); }
+// ถามยืนยันก่อนบันทึกถ้าร้านที่กำลังลงไม่ใช่ร้านประจำของพนักงาน (Admin ไม่ถาม)
+async function storeGuard_(n, what){
+  const h=homeStore_(); if(!h || n===h) return true;
+  return await bigConfirm('คุณกำลัง'+what+'ที่ร้าน SS'+n+'\nบัญชีของคุณประจำร้าน SS'+h+' — ยืนยันว่าต้องการบันทึกที่ร้าน SS'+n+' จริงหรือไม่?');
+}
+function applyHomeStore_(){
+  const h=homeStore_(); if(!h) { renderStoreUi_(); return; }
+  posStore=h; activeStore_=h;
+  if(currentStore!==h) switchStore(h); else renderStoreUi_();
+}
+function switchStore(s, btn){
+  currentStore = s; activeStore_ = s; _rowsFrom=null; _rowsRec=null;
+  renderStoreUi_(); storeWarnToast_(s);
   entries=[];filtered=[];
   if(typeof buildTable==='function') buildTable();
   updateStats();
@@ -4408,6 +4443,8 @@ function tab(p, btn) {
   if(p==='users'){ usersTab_('accounts'); loadUsers_(); }
   if(p==='promo'){ promoLoad_(false); } else document.body.classList.remove('pm-show');
   if(p==='finplan'){ fpOpen_(false); }
+  if(p==='inc' && activeStore_ && activeStore_!==currentStore){ switchStore(activeStore_); }   // ใช้ร้านเดียวกับที่เลือกไว้ในหน้าอื่น (POS/เช็คอิน)
+  try{ renderStoreUi_(); }catch(e){}
   try{ autoFillStaffSelects_(); }catch(e){}
   // เช็คอิน
   if(p === 'checkin') {
@@ -4437,7 +4474,7 @@ function tab(p, btn) {
   if(p === 'pawn')    { loadPawns(); }
   if(p === 'spare')   { loadSpareParts(); }
   if(p === 'stock')  { refreshCategoryUnitSuggestions(); loadProducts_stock(); }
-  if(p === 'pos')    { setPosStore(posStore, document.getElementById('pos-store-'+posStore)); }
+  if(p === 'pos')    { const _n=activeStore_||posStore; setPosStore(_n, document.getElementById('pos-store-'+_n), true); }
   if(p === 'catmgr') { if(!stockProducts.length) loadProducts_stock().then(renderCatMgr); renderCatMgr(); }
   if(p === 'stock-alerts') { loadStockAlerts(); }
   if(p === 'stock-trash')  { loadTrashProducts(); }
@@ -5498,6 +5535,7 @@ async function addEntry(){
 
   const inCash=parseFloat(document.getElementById('f-ic').value)||0,inTrans=parseFloat(document.getElementById('f-it').value)||0;
   const outCash=parseFloat(document.getElementById('f-oc').value)||0,outTrans=parseFloat(document.getElementById('f-ot').value)||0;
+  if(!(await storeGuard_(currentStore,'บันทึกรายรับรายจ่าย'))) return;
   const payload={store:`SS${currentStore}`,desc:finalDesc,type,staff,
     inCash,inTrans,inTotal:inCash+inTrans,outCash,outTrans,outTotal:outCash+outTrans,
     targetMode:mode,targetVal,counter:document.getElementById('f-counter').value,
@@ -7758,12 +7796,9 @@ function posCartStartPolling(){
 }
 let posSales = [];
 
-function setPosStore(n, btn){
-  posStore = n;
-  [1,2,3,4,5].forEach(i=>{
-    const b=document.getElementById('pos-store-'+i);
-    if(b){ b.style.background=i===n?'var(--ac)':'transparent'; b.style.color=i===n?'#fff':'var(--nav)'; }
-  });
+function setPosStore(n, btn, quiet){
+  posStore = n; activeStore_ = n;
+  renderStoreUi_(); if(!quiet) storeWarnToast_(n);
   posCart=[]; _posCartAdopting=true; renderPosCart(); _posCartAdopting=false; _posCartSeen=0;
   Promise.all([loadProducts_stock(), loadInventory()]).then(()=>{ renderPosProductList(); posCartPull(true); });
   loadPosSales();
@@ -8264,6 +8299,7 @@ function posApplySoldLocally_(items, store){
 async function doPosCheckout(received, change, transferAmount, diffReason){
   const _lp = _ppmLinePay; _ppmLinePay = null;
   if(!posCart.length){ toast('กรุณาเลือกสินค้าก่อน','err'); return; }
+  if(!(await storeGuard_(posStore,'ขายสินค้า (POS)'))){ _ppmLinePay=_lp; return; }
   const staff = document.getElementById('pos-staff').value;
   if(!staff){ toast('กรุณาเลือกผู้ขาย','err'); return; }
   const payload = {
@@ -11005,7 +11041,7 @@ function renderDrawer(){
 // setCiStore — สลับร้านในหน้าเช็คอิน
 // ============================================================
 function setCiStore(s){
-  currentStore = s;
+  if(s!==currentStore) switchStore(s); else currentStore = s;   // เดิมเปลี่ยน currentStore เงียบ ๆ ทำให้หน้ารายรับรายจ่ายลงผิดร้านได้
   [1,2,3,4,5].forEach(n=>{
     const b=document.getElementById('ci-store-btn-'+n);
     if(b) b.style.cssText=`flex:1;padding:9px 0;border-radius:8px;border:2px solid ${n===s?'var(--ac)':'var(--bd)'};background:${n===s?'var(--ac)':'var(--sf2)'};color:${n===s?'#fff':'var(--tx)'};font-size:13px;font-weight:700;cursor:pointer;font-family:inherit`;
@@ -13738,7 +13774,7 @@ function incAllUi_(on){
   incAllToolbar_(on);
   const d=(id,v)=>{ const el=document.getElementById(id); if(el) el.style.display=v; };
   { const ss=document.getElementById('summary-section'); if(ss) ss.classList.toggle('inc-all-big',on); }
-  d('inc-all-banner',on?'block':'none'); d('inc-store-tabs',on?'none':'flex'); d('btn-inc-add',on?'none':''); d('btn-inc-export',on?'':'none'); d('pf-store-wrap',on?'':'none');
+  d('inc-all-banner',on?'block':'none'); d('inc-store-tabs',on?'none':'flex'); try{ renderStoreUi_(); }catch(e){} d('btn-inc-add',on?'none':''); d('btn-inc-export',on?'':'none'); d('pf-store-wrap',on?'':'none');
   const t=document.querySelector('#pg-inc .shead span'); if(t) t.innerHTML=on?'<i class="ti ti-report-money" style="color:var(--ac)"></i>สรุปภาพรวมบัญชี 5 ร้าน':'<i class="ti ti-report-money" style="color:var(--ac)"></i>รายรับ-รายจ่าย';
 }
 function incAllEnter_(){
@@ -14030,7 +14066,7 @@ function authStart_(d){
   SESSION={token:d.token,user:d.user,staffDays:d.staffDays||7}; authSave_(); applyAuthUi_();
   document.getElementById('lg-pass').value=''; document.getElementById('lg-err').textContent='';
   try{ tab('inc',document.querySelector('.nb')); }catch(e){}
-  const m=/^SS(\d)$/.exec((SESSION.user.store||'')); if(m&&!isAdmin_()){ try{ switchStore(Number(m[1]),document.getElementById('inc-store-'+m[1])); }catch(e){} }
+  try{ applyHomeStore_(); }catch(e){}
   try{ loadRows(true); }catch(e){}
   autoFillStaffSelects_();
   if(SESSION.user.mustChange) openChangePw_(true);
@@ -14070,6 +14106,7 @@ function showUrlField_(){
 }
 function authBoot_(){
   SESSION=authLoad_(); applyAuthUi_(); showUrlField_();
+  if(SESSION){ try{ applyHomeStore_(); }catch(e){} } else { try{ renderStoreUi_(); }catch(e){} }
   const lu=document.getElementById('lg-user'); if(lu&&!SESSION){ try{ lu.value=localStorage.getItem('last_login_user')||''; }catch(e){} }
   if(SESSION&&!isDemoApi_()) refreshMe_();
   setInterval(authCheckExpiry_,60000);
