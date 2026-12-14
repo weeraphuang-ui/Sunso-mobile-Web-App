@@ -497,6 +497,7 @@ body[data-store="2"],.stb[data-s="2"]{--sc:#16a34a}
 body[data-store="3"],.stb[data-s="3"]{--sc:#ea580c}
 body[data-store="4"],.stb[data-s="4"]{--sc:#9333ea}
 body[data-store="5"],.stb[data-s="5"]{--sc:#0891b2}
+.pcc{padding:6px 12px;border-radius:999px;border:1.5px solid var(--bd);background:var(--sf2);color:var(--tx);font-size:12.5px;font-family:inherit;cursor:pointer;font-weight:600}.pcc b{opacity:.65;margin-left:3px}.pcc.on{background:var(--ac);border-color:var(--ac);color:#fff}.pcc.on b{opacity:.9}
 #store-bar{display:none;position:fixed;top:0;left:0;right:0;height:6px;background:var(--sc);z-index:9998;pointer-events:none}
 body.store-on #store-bar{display:block}
 .stb-grp{display:flex;gap:6px;flex-wrap:wrap;width:100%;max-width:520px}
@@ -1996,6 +1997,7 @@ body.pm-show .pm-exit{display:block}
       <div class="ctitle" style="margin-bottom:8px"><i class="ti ti-search"></i>เลือกสินค้า <span style="font-size:10px;color:var(--tx3);font-weight:400">(แสดงเฉพาะที่มีสต็อกในร้านนี้)</span></div>
       <input type="text" id="pos-search" placeholder="🔍 ค้นหาชื่อสินค้า / รหัส / บาร์โค้ด / รายละเอียด..." oninput="debounced_('renderPosProductList')"
         style="width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--sf2);color:var(--tx);font-size:13px;outline:none;font-family:inherit;margin-bottom:10px">
+      <div id="pos-cat-chips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div>
       <div id="pos-product-list" style="display:flex;flex-direction:column;gap:6px;max-height:520px;overflow-y:auto"></div>
     </div>
 
@@ -7804,6 +7806,8 @@ function setPosStore(n, btn, quiet){
   loadPosSales();
 }
 
+let posCatF_='';
+function setPosCatF_(k){ posCatF_=k||''; renderPosProductList(); }
 function renderPosProductList(){
   const q=(document.getElementById('pos-search').value||'').toLowerCase();
   const storeKey='SS'+posStore;
@@ -7815,10 +7819,19 @@ function renderPosProductList(){
   const items = avail.map(v=>{
     const p = stockProducts.find(x=>x.sku===v.sku);
     return { ...v, price: (v.imei&&Number(v.price)>0)?Number(v.price):(p?p.price:(v.price||0)), name: v.name||(p?p.name:v.sku) };
-  }).filter(v=>{
-    const txt=(v.sku+' '+v.name+' '+v.imei+' '+(v.note||'')).toLowerCase();
-    return txt.includes(q);
-  });
+  }).map(v=>{ const p=stockProducts.find(x=>x.sku===v.sku); v._cat=(p&&p.category)||v.category||POS_NOCAT; return v; });
+  // ตัวกรองประเภทอุปกรณ์ (นับจำนวนตามคำค้นหาปัจจุบัน)
+  const bySearch=items.filter(v=>(v.sku+' '+v.name+' '+v.imei+' '+(v.note||'')).toLowerCase().includes(q));
+  const cc={}; bySearch.forEach(v=>{ cc[v._cat]=(cc[v._cat]||0)+1; });
+  const cats=Object.keys(cc).sort((a,b)=>a===POS_NOCAT?1:b===POS_NOCAT?-1:a.localeCompare(b,'th'));
+  if(posCatF_!=='' && !cc[posCatF_]) posCatF_='';
+  const chipBox=document.getElementById('pos-cat-chips');
+  if(chipBox){
+    const chip=(k,label,n)=>`<button type="button" class="pcc${posCatF_===k?' on':''}" onclick="setPosCatF_(this.dataset.k)" data-k="${esc_(k)}">${esc_(label)} <b>${n}</b></button>`;
+    chipBox.innerHTML=cats.length>1||posCatF_?chip('','ทั้งหมด',bySearch.length)+cats.map(k=>chip(k,k,cc[k])).join(''):'';
+  }
+  const shown=posCatF_?bySearch.filter(v=>v._cat===posCatF_):bySearch;
+  items.length=0; shown.forEach(v=>items.push(v));
   const list=document.getElementById('pos-product-list');
   if(!items.length){
     list.innerHTML=`<div style="text-align:center;color:var(--tx3);font-size:12px;padding:20px">${stockInventory.length?'ไม่พบสินค้าที่มีสต็อกในร้านนี้':'กำลังโหลด...'}</div>`;
